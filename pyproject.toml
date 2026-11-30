@@ -14,6 +14,7 @@ dependencies = ["numpy>=1.24", "Pillow>=10.0"]
 [project.optional-dependencies]
 ros2 = ["rclpy"]
 rosbag = ["rosbags>=0.9"]
+panorama = ["opencv-python-headless>=4.7"]
 
 [project.scripts]
 vector-slam = "vector_slam_maze.cli:entrypoint"
