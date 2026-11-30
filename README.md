@@ -105,3 +105,44 @@ python3 -m unittest discover -s tests -v
 - **`characterize-camera` exits `0` when no frames arrive.** Read `ok` in its JSON.
 - **Map-free `bounded_turn` does not check lateral swept clearance.** `bounded_turn` checks cliff/pickup/falling/charger safety before and after rotation, and `execute_bounded_directive("translate", ...)` re-checks front ToF on the post-turn driving heading, but single-point ToF cannot verify side-wall clearance during an in-place turn inside tight corridors without an external map.
 - **`maze_closed_loop.py` and `navmap_atlas.py` remain unchanged from `v0.3.3` and do not import `movement_directives.py`.** Audit findings `A`–`J` (stand-off, fail-open ranging, chunk exhaustion, heading ToF, swept clearance, relock quorum, lever arm, stale-cell `curr`) remain present in the closed-loop maze driver until it is moved onto the bounded primitives; live `solve-maze` runs must wait for that change.
+
+## Panorama surveys with Vector or Cozmo
+
+Start on a clear level surface, off the charger. The first station takes 18 overlapping
+photos in place and returns to its initial heading. With a positive move distance,
+the robot turns to the specified bearing, travels, then takes a second 360° survey
+aligned to the first. A bearing of 0° is the starting forward direction and +90° is
+left. Each run writes into a new directory.
+
+```sh
+pip install -e '.[panorama]'
+python -m vector_slam_maze.panorama fixture ./room-demo --move-mm 120 --bearing-deg 35
+python -m vector_slam_maze.panorama vector ./desk --serial SERIAL --camera unit-camera.json
+python -m vector_slam_maze.panorama cozmo ./floor --move-mm 100 --bearing-deg 90
+```
+
+The hardware backends require their respective SDK connections. Vector uses the project's
+guarded SDK session. Cozmo uses the original Cozmo SDK and its mobile SDK bridge.
+Keep the Cozmo translation lane clear; its adapter has no forward range sensor.
+The routine ends at the last station, facing the original heading.
+
+Keep the head at one angle. For metric work, pass the camera calibration at that angle.
+Example JSON fields below illustrate the format. Replace the values with your camera's
+intrinsics, distortion, optical pitch offset and center relative to the odometry pose
+(forward, left, up, in mm). Positive pitch is up. SDK intrinsics can be used when
+available; without custom calibration the optical center is approximated at the chassis
+pivot and the optical pitch at the reported head angle.
+
+```json
+{"size":[320,240],"intrinsics":[288,288,155,111],"distortion":[],
+ "pitch_offset_deg":0,"center_mm":[20,0,45]}
+```
+
+Each station yields a horizon panorama covering elevations +40° to −40° and saves the
+original photos and measured poses in a manifest. Black borders indicate missing
+vertical coverage. An incomplete scan retains its frames. A second station adds a
+colored sparse point cloud in millimetres (`landmarks.ply`) and a top-down feature
+map (`map.png`). Matches require reciprocal descriptors, positive depth, at least 2°
+parallax and at most 1.5 pixels reprojection error in each view. Textureless walls,
+moving people, odometry slip and uncalibrated head geometry can leave gaps or false
+points. Empty regions of the feature map have unknown occupancy.
