@@ -105,3 +105,11 @@ python3 -m unittest discover -s tests -v
 - **`characterize-camera` exits `0` when no frames arrive.** Read `ok` in its JSON.
 - **Map-free `bounded_turn` does not check lateral swept clearance.** `bounded_turn` checks cliff/pickup/falling/charger safety before and after rotation, and `execute_bounded_directive("translate", ...)` re-checks front ToF on the post-turn driving heading, but single-point ToF cannot verify side-wall clearance during an in-place turn inside tight corridors without an external map.
 - **`maze_closed_loop.py` and `navmap_atlas.py` remain unchanged from `v0.3.3` and do not import `movement_directives.py`.** Audit findings `A`–`J` (stand-off, fail-open ranging, chunk exhaustion, heading ToF, swept clearance, relock quorum, lever arm, stale-cell `curr`) remain present in the closed-loop maze driver until it is moved onto the bounded primitives; live `solve-maze` runs must wait for that change.
+
+## Support
+
+If this work is useful to you, donations are gratefully accepted.
+They are voluntary, unlock nothing, and go to this repository's maintainers (PiSCES).
+
+- Bitcoin: `bc1q4a3lqcg87rvw7vxulausdqhhuwkwwa6w6v4mxx`
+- VitaDB profile: [PiSCES](https://www.rinnegatamante.eu/vitadb/#/user/PiSCES)
