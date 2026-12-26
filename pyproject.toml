@@ -7,7 +7,7 @@ name = "vector-slam-maze"
 version = "0.5.1"
 description = "Persistent multi-session NavMapGrid + visual-inertial pose-graph SLAM, ROS 2/ORB-SLAM3/RTAB-Map sensor bridge, camera characterization, and maze solver for Anki Vector"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "PolyForm-Noncommercial-1.0.0"}
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.24", "Pillow>=10.0"]
 

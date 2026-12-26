@@ -115,3 +115,10 @@ They are voluntary, unlock nothing, and go to this repository's maintainers (PiS
 - VitaDB profile: [PiSCES](https://www.rinnegatamante.eu/vitadb/#/user/PiSCES)
 - Hugging Face: [P1R4N351](https://huggingface.co/P1R4N351)
 - Eden Forgejo (Switch ports, BananaNative): [P1R4N351](https://git.eden-emu.dev/P1R4N351)
+
+## Licence
+
+Code: [PolyForm Noncommercial 1.0.0](LICENSE). Documentation: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+You may use, change and share this for any noncommercial purpose. You may not sell it or use it commercially.
+
+Versions published before 2026-12-26 were released under the MIT License, and copies of them keep that licence.
